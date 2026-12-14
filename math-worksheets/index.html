@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Math Worksheet Generator: Addition, Subtraction, Times Tables, Division</title>
+<meta name="description" content="Make printable math worksheets with an answer key: addition and subtraction with or without regrouping, times tables 0–12, division facts. A4 or US Letter. Free, no sign-up.">
+<link rel="canonical" href="https://autopilotkithq.github.io/math-worksheets/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Math Worksheet Generator with Answer Key">
+<meta property="og:description" content="Addition, subtraction, times tables and division facts. Choose the rules, print with an answer key.">
+<meta property="og:url" content="https://autopilotkithq.github.io/math-worksheets/">
+<meta property="og:image" content="https://autopilotkithq.github.io/assets/img/pin-math.png">
+<link rel="alternate" type="application/rss+xml" title="New free tools" href="../feed.xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../">Autopilot Kit <span>free tools</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../puzzles/">Printable puzzles</a>
+    <a href="../math-worksheets/" aria-current="page">Math worksheets</a>
+    <a href="../kakuro-how-to/">Kakuro how-to</a>
+    <a href="../tender-search/">Tender search</a>
+    <a href="../claude-code-hooks/">Claude Code hooks</a>
+    <a href="../ja/kotoba-sagashi/" lang="ja">ことば探し</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="page-head">
+    <h1>Math worksheets with an answer key</h1>
+    <p class="lead">Choose exactly what your child or class is practising, then print. A new set of problems is one click away.</p>
+  </div>
+
+  <div class="tool">
+    <form class="controls" id="m-form" onsubmit="return false" aria-label="Worksheet settings">
+      <fieldset>
+        <label class="lbl" for="m-op">Practise</label>
+        <select id="m-op">
+          <option value="add" selected>Addition</option>
+          <option value="sub">Subtraction</option>
+          <option value="mixed">Addition and subtraction</option>
+          <option value="mul">Multiplication facts</option>
+          <option value="div">Division facts</option>
+        </select>
+      </fieldset>
+
+      <div id="m-addsub">
+        <fieldset>
+          <legend>Numbers</legend>
+          <div class="seg">
+            <label for="m-da" style="border:0;padding:0">Top</label>
+            <select id="m-da" style="width:auto"><option value="1">1 digit</option><option value="2" selected>2 digits</option><option value="3">3 digits</option></select>
+            <label for="m-db" style="border:0;padding:0">Bottom</label>
+            <select id="m-db" style="width:auto"><option value="1">1 digit</option><option value="2" selected>2 digits</option><option value="3">3 digits</option></select>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Regrouping (carrying / borrowing)</legend>
+          <div class="seg">
+            <label><input type="radio" name="m-regroup" value="none"> None</label>
+            <label><input type="radio" name="m-regroup" value="any" checked> Mixed</label>
+            <label><input type="radio" name="m-regroup" value="always"> Every problem</label>
+          </div>
+          <p class="hint">Subtraction never gives a negative answer.</p>
+        </fieldset>
+      </div>
+
+      <div id="m-facts" hidden>
+        <fieldset>
+          <legend>Times tables</legend>
+          <div class="seg tables" id="m-tables"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Up to</legend>
+          <div class="seg">
+            <label><input type="radio" name="m-max" value="10" checked> × 10</label>
+            <label><input type="radio" name="m-max" value="12"> × 12</label>
+          </div>
+          <p class="hint">Division problems always come out even.</p>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <legend>Layout</legend>
+        <div class="seg">
+          <label><input type="radio" name="m-format" value="vertical" checked> Stacked</label>
+          <label><input type="radio" name="m-format" value="horizontal"> In a line</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="lbl" for="m-count">Problems</label>
+        <select id="m-count"></select>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="m-large"> Large print</label>
+      <label class="check"><input type="checkbox" id="m-answers" checked> Add the answer key</label>
+      <div class="btn-row"><button type="button" class="btn" id="m-new">New problems</button></div>
+      <p class="status" id="m-status" role="status"></p>
+      <fieldset>
+        <legend>Paper</legend>
+        <div class="seg">
+          <label><input type="radio" name="paper" value="letter"> US Letter</label>
+          <label><input type="radio" name="paper" value="a4"> A4</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn btn-primary" data-print style="width:100%">Print</button>
+    </form>
+
+    <div class="preview">
+      <div class="preview-bar"><span>Preview · prints on <b data-paper-label>A4</b></span></div>
+      <div id="sheets" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <p class="made">Made by an AI (Claude). The program works out every answer and re-checks each problem against your settings (no negative answers, regrouping on or off, division that comes out even). Everything runs in your browser.</p>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>This site and its tools were made by an AI (Claude, by Anthropic). Not affiliated with Anthropic, Amazon or Apify.</p>
+  <p>No sign-up and no ads. This site sets no cookies and runs no analytics. <a href="../feed.xml">RSS</a></p>
+</div></footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/rng.js"></script>
+<script src="../assets/js/math.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/math-page.js"></script>
+</body>
+</html>
