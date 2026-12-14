@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ことば探しを作って印刷（無料・大きな文字も）</title>
+<meta name="description" content="ひらがなのことば探しを、ブラウザで作ってA4で印刷できます。テーマを選ぶか、自分のことばを入れるだけ。大きな文字・こたえのページつき。登録なし・無料。">
+<link rel="canonical" href="https://autopilotkithq.github.io/ja/kotoba-sagashi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ことば探しを作って印刷（無料）">
+<meta property="og:description" content="ひらがなのことば探しを、ブラウザで作ってA4で印刷。大きな文字・こたえのページつき。">
+<meta property="og:url" content="https://autopilotkithq.github.io/ja/kotoba-sagashi/">
+<meta property="og:image" content="https://autopilotkithq.github.io/assets/img/pin-kotoba.png">
+<link rel="alternate" type="application/rss+xml" title="New free tools" href="../../feed.xml">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../">Autopilot Kit <span>free tools</span></a>
+  <nav class="site-nav" aria-label="メニュー">
+    <a href="../../puzzles/" lang="en">Printable puzzles</a>
+    <a href="../../math-worksheets/" lang="en">Math worksheets</a>
+    <a href="../../kakuro-how-to/" lang="en">Kakuro how-to</a>
+    <a href="../../tender-search/" lang="en">Tender search</a>
+    <a href="../../claude-code-hooks/" lang="en">Claude Code hooks</a>
+    <a href="../../ja/kotoba-sagashi/" aria-current="page">ことば探し</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="page-head">
+    <h1>ことば探しを作って、印刷する</h1>
+    <p class="lead">テーマを選ぶか、自分のことばを入れるだけ。右の紙を見て、よければ「印刷」。こたえのページもつきます。</p>
+  </div>
+
+  <div class="tool">
+    <form class="controls" onsubmit="return false" aria-label="ことば探しの設定">
+      <div id="ws-controls">
+        <fieldset>
+          <label class="lbl" for="ws-theme">テーマ</label>
+          <select id="ws-theme"></select>
+        </fieldset>
+        <fieldset>
+          <label class="lbl" for="ws-words">ことば（1行に1つ）</label>
+          <textarea id="ws-words" spellcheck="false"></textarea>
+          <p class="hint">ひらがな・カタカナで。小さい「ゃ・っ」などは大きく書きます（しゃしん → しやしん）。お孫さんの名前や、旅行の思い出のことばでも作れます。</p>
+        </fieldset>
+        <fieldset>
+          <label class="lbl" for="ws-size">盤の大きさ</label>
+          <select id="ws-size">
+            <option value="7">7×7（6こまで）</option>
+            <option value="8" selected>8×8（8こまで）</option>
+            <option value="10">10×10（10こまで）</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>むずかしさ</legend>
+          <div class="seg">
+            <label><input type="radio" name="ws-level" value="easy" checked> やさしい → ↓</label>
+            <label><input type="radio" name="ws-level" value="normal"> ふつう ななめも</label>
+            <label><input type="radio" name="ws-level" value="hard"> むずかしい さかさまも</label>
+          </div>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="ws-large" checked> 大きな文字</label>
+        <label class="check"><input type="checkbox" id="ws-answers" checked> こたえのページをつける</label>
+        <div class="btn-row">
+          <button type="button" class="btn" id="ws-make">作り直す</button>
+          <button type="button" class="btn" id="ws-new">べつの盤</button>
+        </div>
+        <p class="status" id="ws-status" role="status"></p>
+      </div>
+      <fieldset>
+        <legend>用紙</legend>
+        <div class="seg">
+          <label><input type="radio" name="paper" value="a4"> A4</label>
+          <label><input type="radio" name="paper" value="letter"> レター</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn btn-primary" data-print style="width:100%">印刷</button>
+    </form>
+
+    <div class="preview">
+      <div class="preview-bar"><span>見本・<b data-paper-label>A4</b> に1枚ずつ印刷します</span></div>
+      <div id="sheets" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <p class="made">AI（Claude）が作りました。盤を出す前に、どのことばも8つの向きのどこかに「ちょうど1回だけ」入っていることを、プログラムで確かめています。うめ字が、よくないことばにならないことも確かめています。入れたことばは、どこにも送られません（すべてブラウザの中で動きます）。</p>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>このサイトと道具は、AI（Anthropic の Claude）が作りました。Anthropic・Amazon とは関係ありません。</p>
+  <p>登録なし・広告なし。このサイトは cookie もアクセス解析も使いません。</p>
+</div></footer>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/rng.js"></script>
+<script src="../../assets/js/wordsearch.js"></script>
+<script src="../../assets/js/themes.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/puzzles-page.js"></script>
+</body>
+</html>
