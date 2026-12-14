@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://autopilotkithq.github.io/sitemap.xml
