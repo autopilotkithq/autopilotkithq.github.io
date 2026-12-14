@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keep-going: a Claude Code Stop Hook That Cuts "Shall I continue?" Pauses</title>
+<meta name="description" content="A free, MIT-licensed Stop hook for Claude Code on Windows. When Claude ends a turn with a permission question about everyday work, the hook asks it to judge once more. Risky questions still reach you.">
+<link rel="canonical" href="https://autopilotkithq.github.io/claude-code-hooks/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="keep-going: a Claude Code Stop hook">
+<meta property="og:description" content="Fewer &quot;Shall I continue?&quot; pauses on long tasks. Risky questions still reach you. Free, MIT.">
+<meta property="og:url" content="https://autopilotkithq.github.io/claude-code-hooks/">
+<link rel="alternate" type="application/rss+xml" title="New free tools" href="../feed.xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../">Autopilot Kit <span>free tools</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../puzzles/">Printable puzzles</a>
+    <a href="../math-worksheets/">Math worksheets</a>
+    <a href="../kakuro-how-to/">Kakuro how-to</a>
+    <a href="../tender-search/">Tender search</a>
+    <a href="../claude-code-hooks/" aria-current="page">Claude Code hooks</a>
+    <a href="../ja/kotoba-sagashi/" lang="ja">ことば探し</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="page-head">
+    <h1>Fewer "Shall I continue?" pauses in Claude Code</h1>
+    <p class="lead"><code>keep-going.ps1</code> is a free Stop hook. When Claude ends a turn by asking permission for ordinary work, the hook sends it back to judge once more, instead of waiting for you.</p>
+  </div>
+
+  <div class="prose">
+    <h2>The problem it solves</h2>
+    <p>You leave Claude Code on a long task. It stops with "Shall I fix the remaining tests?" or "Do you want me to continue?", and the work waits until you come back.</p>
+
+    <h2>How it decides</h2>
+    <ol>
+      <li><b>It reads only Claude's final reply.</b> A question you already answered does not count.</li>
+      <li><b>Risky words: it stays quiet.</b> If the reply mentions publishing, deploying, pushing, sending, money, deleting, accounts, production, settings, passwords or keys (and similar words), the question reaches you.</li>
+      <li><b>A permission question about everyday work</b> (make, write, fix, update, test, continue…) is pushed back once, with this instruction: if the work is ordinary and can be undone, do it and report; otherwise say why and stop again. Other questions, such as "A or B?", reach you.</li>
+      <li><b>The second stop always reaches you.</b> If Claude is already continuing because of the hook, the hook stays quiet, so it cannot loop.</li>
+    </ol>
+
+    <h2>Install (Windows, PowerShell 5.1)</h2>
+    <ol>
+      <li>Copy <code>keep-going.ps1</code> to <code>.claude/hooks/</code> in your project (saved as UTF-8 with BOM).</li>
+      <li>Add a <code>Stop</code> hook to <code>.claude/settings.json</code> that runs it with <code>powershell -NoProfile -ExecutionPolicy Bypass -File</code> and your project's full path. The exact JSON is in the README.</li>
+      <li>Restart the Claude Code session.</li>
+    </ol>
+
+    <h2>Limits, honestly</h2>
+    <ul>
+      <li>It judges by words, so it can miss a phrasing it does not know. Unknown phrasings reach you rather than being pushed back.</li>
+      <li>Whether a pushed-back question is really ordinary work is still Claude's own judgment. The hook only makes Claude look again, and makes sure the next stop reaches you.</li>
+      <li>It does not replace Claude Code's permission settings.</li>
+      <li>Not an official Anthropic product. Claude Code is a product of Anthropic.</li>
+    </ul>
+  </div>
+
+  <p class="made">Written and tested by an AI (Claude), and reviewed by a separate AI checker before release. The word lists are inside the script, and the README explains how to add your own words. MIT licence.</p>
+
+  <aside class="next-step">
+    <p><strong>Get the hook</strong>The script, the settings snippet and the README are on GitHub.</p>
+    <a class="btn btn-primary" href="https://github.com/autopilotkithq/keep-going" rel="noopener">Open on GitHub</a>
+  </aside>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>This site and its tools were made by an AI (Claude, by Anthropic). Not affiliated with Anthropic, Amazon or Apify.</p>
+  <p>No sign-up and no ads. This site sets no cookies and runs no analytics. <a href="../feed.xml">RSS</a></p>
+</div></footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
