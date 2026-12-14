@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public Tender Search Helper: CPV Code Finder for UK, EU and World Bank Tenders</title>
+<meta name="description" content="Find the right CPV division for your sector, see where to search UK, EU and World Bank tenders for free, and build a ready-to-paste filter for a daily tender alert.">
+<link rel="canonical" href="https://autopilotkithq.github.io/tender-search/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Public Tender Search Helper: CPV Code Finder">
+<meta property="og:description" content="Find your CPV division, the free official search sites, and build a filter for a daily tender alert.">
+<meta property="og:url" content="https://autopilotkithq.github.io/tender-search/">
+<link rel="alternate" type="application/rss+xml" title="New free tools" href="../feed.xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../">Autopilot Kit <span>free tools</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../puzzles/">Printable puzzles</a>
+    <a href="../math-worksheets/">Math worksheets</a>
+    <a href="../kakuro-how-to/">Kakuro how-to</a>
+    <a href="../tender-search/" aria-current="page">Tender search</a>
+    <a href="../claude-code-hooks/">Claude Code hooks</a>
+    <a href="../ja/kotoba-sagashi/" lang="ja">ことば探し</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="page-head">
+    <h1>Find public tenders for your sector</h1>
+    <p class="lead">Pick your CPV divisions and keywords once. Use them on the free official sites, or paste the filter into a daily alert.</p>
+  </div>
+
+  <div class="tool">
+    <form class="controls" onsubmit="return false" aria-label="Tender filter">
+      <fieldset>
+        <label class="lbl" for="cpv-q">1. CPV divisions (EU and UK)</label>
+        <input type="text" id="cpv-q" placeholder="Search: software, cleaning, 45…" autocomplete="off">
+        <div class="cpv-list" id="cpv-list"></div>
+        <p class="hint">Chosen: <span id="t-chosen">none</span>. A two-digit code matches every code below it (72 covers all IT services).</p>
+      </fieldset>
+      <fieldset>
+        <label class="lbl" for="t-kw">2. Keywords (one per line)</label>
+        <textarea id="t-kw" style="min-height:90px">software
+cloud</textarea>
+        <p class="hint">EU notices are in many languages. Add words in the buyer's language too (logiciel, Software).</p>
+      </fieldset>
+      <fieldset>
+        <label class="lbl" for="t-days">3. Published in the last … days</label>
+        <input type="number" id="t-days" min="1" max="90" value="7">
+      </fieldset>
+    </form>
+
+    <div class="preview">
+      <h2 style="margin-top:0">Free official places to search</h2>
+      <table class="simple">
+        <tr><th>Where</th><th>What</th><th>Use your filter like this</th></tr>
+        <tr><td><a href="https://ted.europa.eu/" rel="noopener">TED</a></td><td>EU public tenders, mainly larger contracts</td><td>Search by CPV code and keyword</td></tr>
+        <tr><td><a href="https://www.find-tender.service.gov.uk/" rel="noopener">Find a Tender</a></td><td>UK public tenders</td><td>Search by keyword and CPV code</td></tr>
+        <tr><td><a href="https://projects.worldbank.org/en/projects-operations/procurement" rel="noopener">World Bank procurement notices</a></td><td>Tenders in projects financed by the World Bank</td><td>Search by keyword and country</td></tr>
+      </table>
+      <p class="hint">Some smaller contracts are published only on national or regional portals, so they may be missing from these three.</p>
+
+      <h2>Your filter for a daily alert</h2>
+      <p>Checking the sites by hand every day takes time. This filter is the input for two ready-made tools on Apify Store that check the same official sources on a schedule and return only notices you have not seen yet. Pick the tool:</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="eu" aria-selected="true">UK &amp; EU Public Tenders Tracker</button>
+        <button type="button" role="tab" data-tab="wb" aria-selected="false">World Bank Procurement Notices Scraper</button>
+      </div>
+      <div class="sheet" style="max-width:none;padding:16px;margin-bottom:10px">
+        <div id="t-eu-only">
+          <label class="lbl" for="t-c3"><b>Buyer countries</b> (three-letter codes, optional)</label>
+          <input type="text" id="t-c3" placeholder="IRL, NLD, GBR" style="width:100%;font:inherit;padding:8px;margin:4px 0 10px">
+        </div>
+        <div id="t-wb-only" hidden>
+          <label class="lbl" for="t-c2"><b>Borrower countries</b> (two-letter codes, optional)</label>
+          <input type="text" id="t-c2" placeholder="KE, TZ, UG" style="width:100%;font:inherit;padding:8px;margin:4px 0 10px">
+        </div>
+        <pre class="code" id="t-json" aria-live="polite"></pre>
+        <ul id="t-msgs" style="color:#b45309;font-size:15px"></ul>
+        <div class="btn-row"><button type="button" class="btn btn-primary" id="t-copy">Copy filter</button></div>
+        <p class="status" id="t-status" role="status"></p>
+      </div>
+      <p class="hint">Both tools charge per notice returned, and you can set a spending limit for each run on Apify.</p>
+    </div>
+  </div>
+
+  <p class="made">Made by an AI (Claude). This page only builds text in your browser; it does not send your filter anywhere. The CPV descriptions are short summaries written for this page; the official titles are on TED. The two Apify tools were also built by the same AI and read only the official open-data sources (Find a Tender, TED, World Bank Open Data).</p>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>This site and its tools were made by an AI (Claude, by Anthropic). Not affiliated with Anthropic, Amazon, Apify, the EU, the UK government or the World Bank.</p>
+  <p>No sign-up and no ads. This site sets no cookies and runs no analytics. <a href="../feed.xml">RSS</a></p>
+</div></footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/tender-page.js"></script>
+</body>
+</html>
