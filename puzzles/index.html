@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Word Search and Kakuro Maker (Large Print Option)</title>
+<meta name="description" content="Make a word search or Kakuro (Cross Sums) puzzle in your browser and print it on A4 or US Letter. Large print option, answer page included. Free, no sign-up.">
+<link rel="canonical" href="https://autopilotkithq.github.io/puzzles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Printable Word Search and Kakuro Maker">
+<meta property="og:description" content="Make a puzzle in your browser and print it. Large print option, answer page included.">
+<meta property="og:url" content="https://autopilotkithq.github.io/puzzles/">
+<meta property="og:image" content="https://autopilotkithq.github.io/assets/img/pin-puzzles.png">
+<link rel="alternate" type="application/rss+xml" title="New free tools" href="../feed.xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../">Autopilot Kit <span>free tools</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../puzzles/" aria-current="page">Printable puzzles</a>
+    <a href="../math-worksheets/">Math worksheets</a>
+    <a href="../kakuro-how-to/">Kakuro how-to</a>
+    <a href="../tender-search/">Tender search</a>
+    <a href="../claude-code-hooks/">Claude Code hooks</a>
+    <a href="../ja/kotoba-sagashi/" lang="ja">ことば探し</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="page-head">
+    <h1>Printable puzzles you make yourself</h1>
+    <p class="lead">Pick a word search or a Kakuro, check the sheet on the right, then print. Every puzzle comes with its answer page.</p>
+  </div>
+
+  <div class="tool">
+    <form class="controls" onsubmit="return false" aria-label="Puzzle settings">
+      <fieldset>
+        <legend>Puzzle</legend>
+        <div class="seg">
+          <label><input type="radio" name="ptype" value="word-search" checked> Word search</label>
+          <label><input type="radio" name="ptype" value="kakuro"> Kakuro</label>
+        </div>
+      </fieldset>
+
+      <div id="ws-controls">
+        <fieldset>
+          <label class="lbl" for="ws-theme">Theme</label>
+          <select id="ws-theme"></select>
+        </fieldset>
+        <fieldset>
+          <label class="lbl" for="ws-words">Words (one per line)</label>
+          <textarea id="ws-words" spellcheck="false" autocapitalize="characters"></textarea>
+          <p class="hint">Type your own list for a birthday, a class topic or a family trip.</p>
+        </fieldset>
+        <fieldset>
+          <label class="lbl" for="ws-size">Grid</label>
+          <select id="ws-size">
+            <option value="8">8 × 8 (up to 8 words)</option>
+            <option value="10">10 × 10 (up to 10 words)</option>
+            <option value="12" selected>12 × 12 (up to 12 words)</option>
+            <option value="14">14 × 14 (up to 14 words)</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Level</legend>
+          <div class="seg">
+            <label><input type="radio" name="ws-level" value="easy"> Easy → ↓</label>
+            <label><input type="radio" name="ws-level" value="normal" checked> Medium + diagonals</label>
+            <label><input type="radio" name="ws-level" value="hard"> Hard, also backwards</label>
+          </div>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="ws-large"> Large print</label>
+        <label class="check"><input type="checkbox" id="ws-answers" checked> Add the answer page</label>
+        <div class="btn-row">
+          <button type="button" class="btn" id="ws-make">Update</button>
+          <button type="button" class="btn" id="ws-new">New puzzle</button>
+        </div>
+        <p class="status" id="ws-status" role="status"></p>
+      </div>
+
+      <div id="k-controls" hidden>
+        <fieldset>
+          <label class="lbl" for="k-size">Size</label>
+          <select id="k-size">
+            <option value="5">Easy: 4 × 4</option>
+            <option value="6" selected>Medium: 5 × 5</option>
+            <option value="7">Hard: 6 × 6</option>
+            <option value="8">Expert: 7 × 7 (takes a few seconds)</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label class="lbl" for="k-count">Puzzles (one per page)</label>
+          <select id="k-count"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="k-answers" checked> Add the answer pages</label>
+        <div class="btn-row">
+          <button type="button" class="btn" id="k-make">Update</button>
+          <button type="button" class="btn" id="k-new">New puzzles</button>
+        </div>
+        <p class="status" id="k-status" role="status"></p>
+        <p class="hint">New to Kakuro? <a href="../kakuro-how-to/">Learn it in 5 minutes</a>.</p>
+      </div>
+
+      <fieldset>
+        <legend>Paper</legend>
+        <div class="seg">
+          <label><input type="radio" name="paper" value="letter"> US Letter</label>
+          <label><input type="radio" name="paper" value="a4"> A4</label>
+        </div>
+      </fieldset>
+      <button type="button" class="btn btn-primary" data-print style="width:100%">Print</button>
+    </form>
+
+    <div class="preview">
+      <div class="preview-bar"><span>Preview · prints on <b data-paper-label>A4</b>, one sheet per page</span></div>
+      <div id="sheets" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <p class="made">Made by an AI (Claude). Before a puzzle appears, the page checks it with a program: in a word search each word appears exactly once (in any of the 8 directions), and a Kakuro has exactly one solution. The filler letters are also checked so they do not spell rude words. Everything runs in your browser; nothing you type is sent anywhere.</p>
+</div></main>
+
+<footer class="site-footer"><div class="wrap">
+  <p>This site and its tools were made by an AI (Claude, by Anthropic). Not affiliated with Anthropic, Amazon or Apify.</p>
+  <p>No sign-up and no ads. This site sets no cookies and runs no analytics. <a href="../feed.xml">RSS</a></p>
+</div></footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/rng.js"></script>
+<script src="../assets/js/wordsearch.js"></script>
+<script src="../assets/js/kakuro.js"></script>
+<script src="../assets/js/themes.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/puzzles-page.js"></script>
+</body>
+</html>
