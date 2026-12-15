@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>New tenders with IT or software codes, weekly (Autopilot Kit)</title>
+<link>https://autopilotkithq.github.io/tender-search/this-week/</link>
+<description>Every week, the ten newest open public tenders with IT (CPV 72) or software (CPV 48) codes, from official open data.</description>
+<language>en</language>
+<lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>New EU tenders with IT or software CPV codes, 2026-W51</title>
+<link>https://autopilotkithq.github.io/tender-search/this-week/</link>
+<guid isPermaLink="false">autopilotkit-this-week-2026-W51</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+<description>The 10 newest open public tenders whose CPV codes include 72 (IT services) or 48 (software) from the EU (TED). The CSV for the week is in the weekly-open-data repository on GitHub.</description>
+</item>
+</channel>
+</rss>
