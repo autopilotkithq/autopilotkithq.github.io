@@ -1,5 +1,5 @@
 /* Kakuro (Cross Sums) generator and solver.
-   Written by an AI (Claude). Rules: put 1-9 in the white cells; each run of white cells adds up to its clue;
+   Rules: put 1-9 in the white cells; each run of white cells adds up to its clue;
    a digit is not repeated inside one run. A puzzle is returned only after the solver has counted
    exactly one solution and it equals the stored answer.
    Works in the browser (window.PZ_KAKURO) and in Node (require). */

@@ -1,5 +1,5 @@
 /* Seeded random numbers, so the same puzzle code always gives the same puzzle.
-   Written by an AI (Claude). Works in the browser (window.PZ_RNG) and in Node (require). */
+   Works in the browser (window.PZ_RNG) and in Node (require). */
 (function (root, factory) {
   var m = factory();
   if (typeof module === 'object' && module.exports) module.exports = m;

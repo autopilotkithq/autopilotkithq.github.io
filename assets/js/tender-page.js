@@ -1,4 +1,4 @@
-/* Tender search helper: CPV division finder and a filter builder. Written by an AI (Claude).
+/* Tender search helper: CPV division finder and a filter builder.
    Nothing is sent anywhere; the page only builds text you can copy. */
 (function () {
   'use strict';

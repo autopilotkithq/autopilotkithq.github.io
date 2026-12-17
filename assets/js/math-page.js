@@ -1,4 +1,4 @@
-/* Math worksheet page. Written by an AI (Claude). */
+/* Math worksheet page. */
 (function () {
   'use strict';
   var S = window.PZ_SITE, M = window.PZ_MATH, RNG = window.PZ_RNG;

@@ -1,5 +1,5 @@
 /* Math worksheet generator: addition, subtraction, multiplication facts, division facts.
-   Written by an AI (Claude). Answers are computed by the program, and each problem is checked against the
+   Answers are computed by the program, and each problem is checked against the
    chosen rules (no negative answers, regrouping on/off, exact division) before it is used.
    Works in the browser (window.PZ_MATH) and in Node (require). */
 (function (root, factory) {

@@ -1,5 +1,4 @@
-/* Printable puzzles page (English word search + Kakuro) and the Japanese word search page.
-   Written by an AI (Claude). */
+/* Printable puzzles page (English word search + Kakuro) and the Japanese word search page. */
 (function () {
   'use strict';
   var S = window.PZ_SITE, WS = window.PZ_WS, K = window.PZ_KAKURO, TH = window.PZ_THEMES, RNG = window.PZ_RNG;

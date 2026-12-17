@@ -1,5 +1,5 @@
 /* Fixed Kakuro boards for the how-to page: [0] = the worked example, [1..3] = practice boards.
-   Made with assets/js/kakuro.js (seeds p1, p2, p3) by an AI (Claude); tests/verify.js re-solves each one
+   Made with assets/js/kakuro.js (seeds p1, p2, p3); tests/verify.js re-solves each one
    with an independent brute-force solver (exactly one solution, equal to the stored answer). */
 (function (root, data) {
   if (typeof module === 'object' && module.exports) module.exports = data;

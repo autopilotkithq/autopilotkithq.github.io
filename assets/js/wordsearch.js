@@ -1,5 +1,5 @@
 /* Word search generator (English A-Z and Japanese hiragana).
-   Written by an AI (Claude). Every grid is checked before it is returned:
+   Every grid is checked before it is returned:
    - each word appears exactly once, reading in any of the 8 directions (also directions the puzzle does not use),
    - the random filler letters do not spell a word from the blocked list (a blocked word that sits completely
      inside one of your own words is allowed, because you chose that word).

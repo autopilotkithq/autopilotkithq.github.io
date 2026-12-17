@@ -1,5 +1,5 @@
 /* Shared page code: paper size (A4 / Letter), printing, and drawing of puzzle grids as SVG.
-   Written by an AI (Claude). No tracking, no cookies; the chosen paper size is kept in this browser only. */
+   No tracking, no cookies; the chosen paper size is kept in this browser only. */
 (function () {
   'use strict';
   var SITE = window.SITE_CONFIG || {};
@@ -95,8 +95,8 @@
   function footer(code) {
     var url = SITE.url || '';
     var note = document.documentElement.lang === 'ja'
-      ? 'コード ' + esc(code) + '・AI（Claude）が作り、プログラムで確かめました'
-      : 'Code ' + esc(code) + ' · made by AI (Claude), checked by a program';
+      ? 'コード ' + esc(code) + '・プログラムで確かめました'
+      : 'Code ' + esc(code) + ' · checked by a program';
     return '<div class="sheet-foot"><span>' + esc(url.replace(/^https?:\/\//, '')) + '</span><span>' + note + '</span></div>';
   }
 

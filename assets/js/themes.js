@@ -1,4 +1,4 @@
-/* Word lists for the word search pages. Written by an AI (Claude) for this site
+/* Word lists for the word search pages. Written for this site
    (not copied from the puzzle books). Small kana are written large, as is usual in Japanese word searches. */
 (function (root, factory) {
   var m = factory();

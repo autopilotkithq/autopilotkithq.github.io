@@ -1,4 +1,4 @@
-/* Kakuro how-to page: worked example, combination finder, practice boards. Written by an AI (Claude). */
+/* Kakuro how-to page: worked example, combination finder, practice boards. */
 (function () {
   'use strict';
   var S = window.PZ_SITE, K = window.PZ_KAKURO, BOARDS = window.PZ_KAKURO_PRACTICE;
